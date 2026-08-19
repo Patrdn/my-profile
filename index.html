@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Patcharadon Kamnitui</title>
+    
+    <!-- นำเข้าฟอนต์ Prompt จาก Google Fonts ให้ตัวหนังสือภาษาไทยดูสวยงาม -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* รีเซ็ตค่าพื้นฐาน */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        /* ตั้งค่าพื้นหลังของหน้าเว็บแบบไล่สี (Gradient) */
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 20px;
+        }
+
+        /* แอนิเมชันตอนโหลดหน้าเว็บ */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ดีไซน์การ์ดโปรไฟล์สไตล์กระจก (Glassmorphism) */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.8s ease-out forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* รูปโปรไฟล์ */
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            margin-bottom: 20px;
+            background-color: #f0f0f0;
+        }
+
+        /* ส่วนของข้อความ */
+        h1 {
+            color: #1e293b;
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            color: #6366f1;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        p.bio {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* ส่วนของปุ่มกด */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        /* ปุ่มสีทึบ */
+        .btn-primary {
+            background-color: #6366f1;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #4f46e5;
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ปุ่มโปร่งใส */
+        .btn-outline {
+            background-color: transparent;
+            color: #6366f1;
+            border: 2px solid #6366f1;
+        }
+
+        .btn-outline:hover {
+            background-color: #6366f1;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* ไอคอน SVG ในปุ่ม */
+        .btn svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <!-- ใช้ API สร้างรูปโปรไฟล์จากชื่ออัตโนมัติ (สามารถเปลี่ยน src เป็น URL รูปตัวเองได้) -->
+        <img src="https://ui-avatars.com/api/?name=Patcharadon+Kamnitui&background=6366f1&color=fff&size=256&font-size=0.33" alt="Patcharadon Kamnitui" class="avatar">
+        
+        <h1>Patcharadon Kamnitui</h1>
+        <h2>Creative & Developer</h2>
+        
+        <p class="bio">
+            สวัสดีครับ! ผมมีความหลงใหลในการสร้างสรรค์สิ่งใหม่ๆ ชอบเรียนรู้เทคโนโลยี 
+            และมุ่งมั่นที่จะพัฒนาตัวเองอยู่เสมอ ยินดีที่ได้รู้จักทุกคนครับ
+        </p>
+        
+        <div class="btn-group">
+            <a href="mailto:your.email@example.com" class="btn btn-primary">
+                <!-- ไอคอนอีเมล -->
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                ติดต่อพูดคุย
+            </a>
+            
+            <a href="#" class="btn btn-outline">
+                <!-- ไอคอนผลงาน/ลิงก์ -->
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                </svg>
+                ดูผลงาน (Portfolio)
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
